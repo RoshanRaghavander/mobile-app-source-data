@@ -1,0 +1,68 @@
+# OS / editor
+.DS_Store
+._*
+Thumbs.db
+__MACOSX/
+.idea/
+.vscode/
+*.swp
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+googleCredentials.json
+**/credentials.json
+
+# Dependencies (reinstall with package managers)
+node_modules/
+vendor/
+**/Pods/
+.pub-cache/
+.dart_tool/
+.packages
+build/
+**/android/.gradle/
+**/android/app/build/
+**/android/build/
+**/ios/build/
+**/ios/DerivedData/
+
+# Compiled / release artifacts
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.exe
+*.dll
+*.so
+*.o
+*.class
+
+# Logs / caches
+*.log
+error_log
+npm-debug.log*
+.yarn/
+.cache/
+**/.cxx/
+
+# Archives (already extracted)
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Large media / DB dumps (restore separately if needed)
+*.sql
+*.sqlite
+*.db
+
+# Flutter / Android generated
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+**/local.properties
