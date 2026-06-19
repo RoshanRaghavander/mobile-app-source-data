@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "948989361976",
+    "project_id": "whocaller-d30d4",
+    "storage_bucket": "whocaller-d30d4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:948989361976:android:92108a42f5d13100724bcd",
+        "android_client_info": {
+          "package_name": "com.androplaza.whocaller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "948989361976-522qvu5qtek61q2qfc7lgdfchg4psc70.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.androplaza.whocaller",
+            "certificate_hash": "e11f945e3da4d87a30aea2b966388ec795c87141"
+          }
+        },
+        {
+          "client_id": "948989361976-tcdi4bbapdn0d8kkr71rreuje85cibsr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeLF1ue7zkxEN4_YmmU64zCLsF3u-d3Ks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "948989361976-tcdi4bbapdn0d8kkr71rreuje85cibsr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
