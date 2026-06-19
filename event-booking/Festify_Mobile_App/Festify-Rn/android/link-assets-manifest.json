@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/Ariom-Bold.ttf",
+      "sha1": "aedd35ebf44d2f3ddf2884e6d7d403fc9ec86c1a"
+    },
+    {
+      "path": "src/assets/fonts/Ariom-Regular.ttf",
+      "sha1": "81621cfa33231cb97ad38f5ebdd0a275a2dbde2e"
+    }
+  ]
+}
