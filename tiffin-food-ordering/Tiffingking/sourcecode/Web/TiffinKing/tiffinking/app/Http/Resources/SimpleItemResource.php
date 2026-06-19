@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Resources;
+
+
+use App\Enums\Status;
+use App\Libraries\AppLibrary;
+use Carbon\Carbon;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class SimpleItemResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        $price = $this->price;
+        return [
+            "id"               => $this->id,
+            "name"             => $this->name,
+            "slug"             => $this->slug,
+            "item_category_id" => $this->item_category_id,
+            "tax_id"           => ItemTaxResource::collection($this->taxes),
+            "is_featured"      => $this->is_featured,
+            "flat_price"       => AppLibrary::flatAmountFormat($this->price),
+            "convert_price"    => AppLibrary::convertAmountFormat($this->price),
+            "currency_price"   => AppLibrary::currencyAmountFormat($this->price),
+            "price"            => $this->price,
+            "item_type"        => $this->item_type,
+            "status"           => $this->status,
+            "description"      => $this->description === null ? '' : $this->description,
+            "caution"          => $this->caution === null ? '' : $this->caution,
+            "thumb"            => $this->thumb,
+            "cover"            => $this->cover,
+            "preview"          => $this->preview,
+            "category_name"    => optional($this->category)->name
+        ];
+    }
+}

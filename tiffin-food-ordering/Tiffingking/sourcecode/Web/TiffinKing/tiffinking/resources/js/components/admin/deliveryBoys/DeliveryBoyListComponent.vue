@@ -1,0 +1,359 @@
+<template>
+    <LoadingComponent :props="loading" />
+    <div class="col-12">
+        <div class="db-card">
+            <div class="db-card-header border-none">
+                <h3 class="db-card-title">{{ $t("menu.delivery_boys") }}</h3>
+                <div class="db-card-filter">
+                    <TableLimitComponent :method="list" :search="props.search" :page="paginationPage" />
+                    <FilterComponent @click.prevent="handleSlide('delivery-boy-filter')" />
+                    <div class="dropdown-group">
+                        <ExportComponent />
+                        <div
+                            class="dropdown-list db-card-filter-dropdown-list transition-all duration-300 scale-y-0 origin-top">
+                            <PrintComponent :props="printObj" />
+                            <ExcelComponent :method="xls" />
+                        </div>
+                    </div>
+                    <DeliveryBoyCreateComponent :props="props" v-if="permissionChecker('delivery-boys_create')" />
+                </div>
+            </div>
+
+            <div class="table-filter-div" id="delivery-boy-filter">
+                <form class="p-4 sm:p-5 mb-5" @submit.prevent="search">
+                    <div class="row">
+                        <div class="col-12 sm:col-6 md:col-4 xl:col-3">
+                            <label for="searchName" class="db-field-title after:hidden">{{ $t('label.name') }}</label>
+                            <input id="searchName" v-model="props.search.name" type="text" class="db-field-control">
+                        </div>
+                        <div class="col-12 sm:col-6 md:col-4 xl:col-3">
+                            <label for="searchEmail" class="db-field-title after:hidden">{{ $t('label.email') }}</label>
+                            <input id="searchEmail" v-model="props.search.email" type="text" class="db-field-control">
+                        </div>
+                        <div class="col-12 sm:col-6 md:col-4 xl:col-3">
+                            <label for="searchPhone" class="db-field-title after:hidden">{{ $t('label.phone') }}</label>
+                            <input id="searchPhone" v-model="props.search.phone" v-on:keypress="phoneNumber($event)"
+                                type="text" class="db-field-control">
+                        </div>
+
+                        <div class="col-12 sm:col-6 md:col-4 xl:col-3">
+                            <label for="searchStatus" class="db-field-title after:hidden">{{
+                                $t('label.status')
+                            }}</label>
+                            <vue-select class="db-field-control f-b-custom-select" id="searchStatus"
+                                v-model="props.search.status" :options="[
+                                    { id: enums.statusEnum.ACTIVE, name: $t('label.active') },
+                                    { id: enums.statusEnum.INACTIVE, name: $t('label.inactive') }
+                                ]" label-by="name" value-by="id" :closeOnSelect="true" :searchable="true"
+                                :clearOnClose="true" placeholder="--" search-placeholder="--" />
+                        </div>
+
+                        <div class="col-12">
+                            <div class="flex flex-wrap gap-3 mt-4">
+                                <button class="db-btn py-2 text-white bg-primary">
+                                    <i class="lab lab-search-line lab-font-size-16"></i>
+                                    <span>{{ $t('button.search') }}</span>
+                                </button>
+                                <button class="db-btn py-2 text-white bg-gray-600" @click="clear">
+                                    <i class="lab lab-cross-line-2 lab-font-size-22"></i>
+                                    <span>{{ $t('button.clear') }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="db-table-responsive">
+                <table class="db-table stripe" id="print">
+                    <thead class="db-table-head">
+                        <tr class="db-table-head-tr">
+                            <th class="db-table-head-th">{{ $t("label.name") }}</th>
+                            <th class="db-table-head-th">{{ $t("label.email") }}</th>
+                            <th class="db-table-head-th">{{ $t("label.phone") }}</th>
+                            <th class="db-table-head-th">{{ $t("label.status") }}</th>
+                            <th class="db-table-head-th hidden-print"
+                                v-if="permissionChecker('delivery-boys_show') || permissionChecker('delivery-boys_edit') || permissionChecker('delivery-boys_delete')">
+                                {{ $t("label.action") }}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="db-table-body" v-if="deliveryBoys.length > 0">
+                        <tr class="db-table-body-tr" v-for="deliveryBoy in deliveryBoys" :key="deliveryBoy">
+                            <td class="db-table-body-td">{{ textShortener(deliveryBoy.name, 20) }}</td>
+                            <td class="db-table-body-td">{{ deliveryBoy.email }}</td>
+                            <td class="db-table-body-td">{{ deliveryBoy.phone ? deliveryBoy.country_code + '' +
+                                deliveryBoy.phone : '' }}</td>
+                            <td class="db-table-body-td">
+                                <span :class="statusClass(deliveryBoy.status)">
+                                    {{ enums.statusEnumArray[deliveryBoy.status] }}
+                                </span>
+                            </td>
+                            <td class="db-table-body-td hidden-print"
+                                v-if="permissionChecker('delivery-boys_show') || permissionChecker('delivery-boys_edit') || permissionChecker('delivery-boys_delete')">
+                                <div class="flex justify-start items-center sm:items-start sm:justify-start gap-1.5">
+                                    <SmIconViewComponent :link="'admin.delivery-boys.show'" :id="deliveryBoy.id"
+                                        v-if="permissionChecker('delivery-boys_show')" />
+                                    <SmIconSidebarModalEditComponent @click="edit(deliveryBoy)"
+                                        v-if="permissionChecker('delivery-boys_edit')" />
+                                    <SmIconDeleteComponent @click="destroy(deliveryBoy.id)"
+                                        v-if="permissionChecker('delivery-boys_delete')" />
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tbody class="p-4 text-center w-full" v-else>
+                        <tr class="db-table-body-tr">
+                            <td colspan="5" class="db-table-body-td">
+                                <div class="p-4">
+                                    <div class="w-full flex items-center justify-center mt-2 mb-3">
+                                        <img class="max-w-[300px] w-full h-full"
+                                            :src="ENV.API_URL + '/images/order/order-not-found.png'" alt="Not Found">
+                                    </div>
+                                    <span class="d-block text-lg text-[#6E7191]">{{ $t('message.no_data_available') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-6"
+                v-if="deliveryBoys.length > 0">
+                <PaginationSMBox :pagination="pagination" :method="list" />
+                <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+                    <PaginationTextComponent :props="{ page: paginationPage }" />
+                    <PaginationBox :pagination="pagination" :method="list" />
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+<script>
+import LoadingComponent from "../components/LoadingComponent.vue";
+import DeliveryBoyCreateComponent from "./DeliveryBoyCreateComponent.vue";
+import alertService from "../../../services/alertService";
+import PaginationTextComponent from "../components/pagination/PaginationTextComponent.vue";
+import PaginationBox from "../components/pagination/PaginationBox.vue";
+import PaginationSMBox from "../components/pagination/PaginationSMBox.vue";
+import appService from "../../../services/appService";
+import statusEnum from "../../../enums/modules/statusEnum";
+import TableLimitComponent from "../components/TableLimitComponent.vue";
+import SmIconViewComponent from "../components/buttons/SmIconViewComponent.vue";
+import SmIconSidebarModalEditComponent from "../components/buttons/SmIconSidebarModalEditComponent.vue";
+import SmIconDeleteComponent from "../components/buttons/SmIconDeleteComponent.vue";
+import FilterComponent from "../components/buttons/collapse/FilterComponent.vue";
+import ExportComponent from "../components/buttons/export/ExportComponent.vue";
+import print from 'vue3-print-nb';
+import PrintComponent from "../components/buttons/export/PrintComponent.vue";
+import ExcelComponent from "../components/buttons/export/ExcelComponent.vue";
+import { useDeliveryBoyStore } from '../../../stores/deliveryBoy';
+import { useCompanyStore } from '../../../stores/company';
+import { useCountryCodeStore } from '../../../stores/countryCode';
+import ENV from '../../../config/env';
+
+export default {
+    name: "DeliveryBoyListComponent",
+    components: {
+        ExportComponent,
+        FilterComponent,
+        SmIconSidebarModalEditComponent,
+        TableLimitComponent,
+        PaginationSMBox,
+        PaginationBox,
+        PaginationTextComponent,
+        DeliveryBoyCreateComponent,
+        LoadingComponent,
+        SmIconDeleteComponent,
+        SmIconViewComponent,
+        PrintComponent,
+        ExcelComponent
+    },
+    data() {
+        return {
+            loading: {
+                isActive: false,
+            },
+            enums: {
+                statusEnum: statusEnum,
+                statusEnumArray: {
+                    [statusEnum.ACTIVE]: this.$t("label.active"),
+                    [statusEnum.INACTIVE]: this.$t("label.inactive"),
+                },
+            },
+            printLoading: true,
+            printObj: {
+                id: "print",
+                popTitle: this.$t('menu.delivery_boys')
+            },
+            props: {
+                form: {
+                    name: "",
+                    email: "",
+                    phone: "",
+                    password: "",
+                    password_confirmation: "",
+                    status: statusEnum.ACTIVE,
+                    country_code: "",
+                },
+                search: {
+                    paginate: 1,
+                    page: 1,
+                    per_page: 10,
+                    order_column: "id",
+                    order_type: "desc",
+                    name: "",
+                    email: "",
+                    phone: "",
+                    status: null
+                },
+            },
+            ENV: ENV,
+            country_code: "",
+            companyStore: useCompanyStore(),
+            countryCodeStore: useCountryCodeStore(),
+            deliveryBoyStore: useDeliveryBoyStore()
+        };
+    },
+    mounted() {
+        this.list();
+        this.companyStore.fetchLists().then(companyRes => {
+            this.countryCodeStore.fetchShow(companyRes.data.data.company_country_code).then(res => {
+                this.country_code = res.data.data.calling_code;
+                this.loading.isActive = false;
+
+            }).catch((err) => {
+                this.loading.isActive = false;
+
+            });
+        }).catch((err) => {
+            this.loading.isActive = false;
+        });
+    },
+    computed: {
+        deliveryBoys: function () {
+            return this.deliveryBoyStore.lists;
+        },
+        pagination: function () {
+            return this.deliveryBoyStore.pagination;
+        },
+        paginationPage: function () {
+            return this.deliveryBoyStore.page;
+        },
+        countryCode: function () {
+            return this.countryCodeStore.show;
+        }
+    },
+    methods: {
+        phoneNumber(e) {
+            return appService.phoneNumber(e);
+        },
+        permissionChecker(e) {
+            return appService.permissionChecker(e);
+        },
+        statusClass: function (status) {
+            return appService.statusClass(status);
+        },
+        textShortener: function (text, number = 30) {
+            return appService.textShortener(text, number);
+        },
+        handleSlide: function (id) {
+            return appService.handleSlide(id);
+        },
+        search: function () {
+            this.list();
+        },
+        clear: function () {
+            this.props.search.paginate = 1;
+            this.props.search.page = 1;
+            this.props.search.name = "";
+            this.props.search.email = "";
+            this.props.search.phone = "";
+            this.props.search.status = null;
+            this.list();
+        },
+        list: function (page = 1) {
+            this.loading.isActive = true;
+            this.props.search.page = page;
+            this.deliveryBoyStore.fetchLists(this.props.search)
+                .then((res) => {
+                    this.loading.isActive = false;
+                })
+                .catch((err) => {
+                    this.loading.isActive = false;
+                });
+        },
+        edit: function (deliveryBoy) {
+            appService.sideDrawerShow();
+            this.loading.isActive = true;
+            this.deliveryBoyStore.edit(deliveryBoy.id);
+            this.loading.isActive = false;
+            this.props.errors = {};
+            this.props.form = {
+                name: deliveryBoy.name,
+                email: deliveryBoy.email,
+                phone: deliveryBoy.phone,
+                password: deliveryBoy.password,
+                status: deliveryBoy.status,
+                country_code: this.country_code,
+            };
+
+        },
+        destroy: function (id) {
+            appService
+                .destroyConfirmation()
+                .then((res) => {
+                    try {
+                        this.loading.isActive = true;
+                        this.deliveryBoyStore.destroy({
+                            id: id,
+                            search: this.props.search,
+                        })
+                            .then((res) => {
+                                this.loading.isActive = false;
+                                alertService.successFlip(
+                                    null,
+                                    this.$t("menu.delivery_boys")
+                                );
+                            })
+                            .catch((err) => {
+                                this.loading.isActive = false;
+                                alertService.error(err.response.data.message);
+                            });
+                    } catch (err) {
+                        this.loading.isActive = false;
+                        alertService.error(err.response.data.message);
+                    }
+                })
+                .catch((err) => {
+                    this.loading.isActive = false;
+                });
+        },
+
+        xls: function () {
+            this.loading.isActive = true;
+            this.deliveryBoyStore.export(this.props.search).then(res => {
+                this.loading.isActive = false;
+                const blob = new Blob([res.data], {
+                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = this.$t("menu.delivery_boys");
+                link.click();
+                URL.revokeObjectURL(link.href);
+            }).catch((err) => {
+                this.loading.isActive = false;
+                alertService.error(err.response.data.message);
+            });
+        }
+    },
+};
+</script>
+
+<style scoped>
+@media print {
+    .hidden-print {
+        display: none !important;
+    }
+}
+</style>

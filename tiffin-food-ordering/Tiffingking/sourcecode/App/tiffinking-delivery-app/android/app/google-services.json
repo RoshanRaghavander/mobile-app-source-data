@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "260991804052",
+    "project_id": "tiffinking-1e561",
+    "storage_bucket": "tiffinking-1e561.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:260991804052:android:430b9f055dc09f0c5fca81",
+        "android_client_info": {
+          "package_name": "com.inilabs.tiffinking.delivery"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhVMDn9_dT2f6yoT_4QrV5wHeH-AiGdjg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
