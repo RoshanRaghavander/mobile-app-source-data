@@ -1,0 +1,324 @@
+/* Wallet Section */
+.wallet-section {
+  margin-bottom: var(--space-12);
+}
+
+.wallet-overview {
+  margin-bottom: var(--space-8);
+}
+
+.wallet-card {
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.wallet-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-2);
+  opacity: 0.9;
+}
+
+.wallet-balance {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-6);
+}
+
+.wallet-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.wallet-btn {
+  min-width: 120px;
+}
+
+/* Wallet History */
+.wallet-history {
+  background-color: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.wallet-tabs {
+  display: flex;
+  background-color: var(--color-secondary-dark);
+}
+
+.wallet-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: var(--space-4);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  position: relative;
+  transition: color var(--transition-fast);
+  text-align: center;
+}
+
+.wallet-tab.active {
+  color: var(--color-primary);
+  background-color: var(--color-card);
+}
+
+.wallet-content {
+  padding: var(--space-6);
+}
+
+/* Transaction Filters */
+.transaction-filters {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.filter-select {
+  padding: var(--space-2) var(--space-3);
+  max-width: 200px;
+}
+
+/* Transaction List */
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.transaction-item {
+  background-color: var(--color-secondary-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.transaction-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.transaction-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-3);
+}
+
+.transaction-icon.credit {
+  background-color: rgba(52, 199, 89, 0.1);
+  color: var(--color-success);
+}
+
+.transaction-icon.debit {
+  background-color: rgba(255, 59, 48, 0.1);
+  color: var(--color-error);
+}
+
+.transaction-details {
+  flex: 1;
+}
+
+.transaction-title {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.transaction-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.transaction-amount {
+  font-weight: var(--font-weight-semibold);
+  text-align: right;
+}
+
+.transaction-amount.credit {
+  color: var(--color-success);
+}
+
+.transaction-amount.debit {
+  color: var(--color-error);
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: var(--color-secondary-dark);
+  color: var(--color-text-primary);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-pages {
+  display: flex;
+  margin: 0 var(--space-2);
+}
+
+.pagination-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  color: var(--color-text-secondary);
+  margin: 0 var(--space-1);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pagination-page:hover {
+  background-color: var(--color-secondary-dark);
+  color: var(--color-text-primary);
+}
+
+.pagination-page.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+/* Wallet Modals */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.payment-method {
+  margin-bottom: var(--space-2);
+}
+
+.payment-label {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.payment-label:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+input[type="radio"]:checked + .payment-label {
+  border-color: var(--color-primary);
+  background-color: rgba(53, 99, 233, 0.05);
+}
+
+.payment-label svg {
+  margin-right: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.withdraw-methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.withdrawal-info {
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  background-color: var(--color-secondary-dark);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+}
+
+.withdrawal-info p {
+  margin-bottom: var(--space-2);
+}
+
+.withdrawal-info p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .wallet-actions {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .wallet-btn {
+    width: 100%;
+  }
+  
+  .transaction-filters {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .filter-select {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .wallet-balance {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .transaction-icon {
+    margin-bottom: var(--space-2);
+    margin-right: 0;
+  }
+  
+  .transaction-details {
+    width: 100%;
+    margin-bottom: var(--space-2);
+  }
+  
+  .transaction-amount {
+    text-align: left;
+  }
+}

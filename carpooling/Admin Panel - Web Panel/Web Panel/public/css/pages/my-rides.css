@@ -1,0 +1,465 @@
+/* Rides Section */
+.rides-section {
+  margin-bottom: var(--space-12);
+}
+
+.rides-tabs {
+  display: flex;
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ride-tab {
+  background: none;
+  border: none;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.ride-tab.active {
+  color: var(--color-primary);
+}
+
+.ride-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.rides-status-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.status-btn {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.status-btn:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+.status-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.rides-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ride-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.ride-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.ride-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.ride-date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.ride-status {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.ride-route {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.ride-route-markers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: var(--space-3);
+}
+
+.route-marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.route-marker.origin {
+  background-color: var(--color-success);
+}
+
+.route-marker.destination {
+  background-color: var(--color-primary);
+}
+
+.route-line {
+  width: 2px;
+  height: 40px;
+  background-color: var(--color-divider);
+  margin: 4px 0;
+}
+
+.ride-locations {
+  flex: 1;
+}
+
+.ride-location {
+  margin-bottom: var(--space-3);
+}
+
+.location-time {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.location-address {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.ride-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-divider);
+  padding-top: var(--space-3);
+}
+
+.ride-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.ride-info-item {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.ride-info-item svg {
+  margin-right: var(--space-1);
+  color: var(--color-text-tertiary);
+}
+
+.ride-price {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ride-detail-btn {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+}
+
+.ride-detail-btn svg {
+  margin-left: var(--space-1);
+}
+
+.publish-cta {
+  background-color: var(--color-secondary-dark);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  text-align: center;
+  margin-top: var(--space-8);
+}
+
+.publish-cta p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* Ride Detail Modal */
+#rideDetailContent {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.ride-detail-section {
+  margin-bottom: var(--space-6);
+}
+
+.ride-detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.ride-detail-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-primary);
+}
+
+.detail-card {
+  background-color: var(--color-secondary-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: var(--space-3);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.user-rating {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.user-rating svg {
+  color: var(--color-warning);
+  margin-right: var(--space-1);
+}
+
+.car-info {
+  display: flex;
+  align-items: center;
+}
+
+.car-thumbnail {
+  width: 80px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-right: var(--space-3);
+}
+
+.car-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.car-details {
+  flex: 1;
+}
+
+.car-model {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.car-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 2px;
+  background-color: var(--color-divider);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: var(--space-4);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.timeline-dot.pickup {
+  background-color: var(--color-success);
+}
+
+.timeline-dot.dropoff {
+  background-color: var(--color-primary);
+}
+
+.timeline-time {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.timeline-address {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.payment-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+}
+
+.payment-label {
+  color: var(--color-text-secondary);
+}
+
+.payment-value {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.payment-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--font-weight-semibold);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .rides-tabs {
+    justify-content: stretch;
+  }
+  
+  .ride-tab {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .ride-card {
+    padding: var(--space-3);
+  }
+  
+  .ride-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  
+  .ride-price {
+    margin-bottom: var(--space-2);
+  }
+}
+
+@media (max-width: 576px) {
+  .rides-status-filter {
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    width: 100%;
+  }
+  
+  .status-btn {
+    white-space: nowrap;
+  }
+}
+
+/* Add these to your CSS if not already present */
+.ride-status.placed {
+  background-color: #FFA500; /* Orange for placed */
+  color: #fff;
+}
+.ride-status.ongoing {
+  background-color: #1E90FF; /* Dodger Blue for onGoing */
+  color: #fff;
+}
+.ride-status.completed {
+  background-color: #32CD32; /* Lime Green for completed */
+  color: #fff;
+}
+.ride-status.cancelled {
+  background-color: red;
+  color: #fff;
+}

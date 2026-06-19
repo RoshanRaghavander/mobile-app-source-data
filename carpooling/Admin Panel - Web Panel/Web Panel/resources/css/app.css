@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.driver-verify-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:12px;font-size:11px;font-weight:600;line-height:1;background:#6b7280;color:#fff}
+.driver-verify-badge svg{width:24px !important;height:24px !important}
+.driver-verify-badge.verified{background:#059669}
+.driver-verify-badge.unverified{background:#6b7280}
