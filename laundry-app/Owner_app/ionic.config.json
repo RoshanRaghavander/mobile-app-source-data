@@ -1,0 +1,7 @@
+{
+  "name": "owner",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

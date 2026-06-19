@@ -1,0 +1,7 @@
+{
+  "name": "deliveryman",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
